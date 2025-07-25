@@ -1,0 +1,294 @@
+---
+// src/components/AnimatedReviews.astro
+import { Star } from '@lucide/astro';
+const reviews = [
+  {
+    id: "1",
+    text: "¡Increíble producto! Ha superado mis expectativas en todos los sentidos. Muy recomendable.",
+    author: "Ana García",
+    title: "CEO, Tech Solutions",
+    avatar: "../../../ds.png",
+    rating: 5,
+  },
+  {
+    id: "2",
+    text: "El diseño es elegante y la funcionalidad impecable. Una experiencia de usuario fantástica.",
+    author: "Carlos Ruiz",
+    title: "Diseñador UX",
+    avatar: "../../../ds.png",
+    rating: 4,
+  },
+  {
+    id: "3",
+    text: "Sencillo de usar y muy potente. Me ha ayudado a optimizar mi flujo de trabajo.",
+    author: "María López",
+    title: "Gerente de Proyectos",
+    avatar: "../../../ds.png",
+    rating: 5,
+  },
+  {
+    id: "4",
+    text: "La atención al cliente es excepcional. Respondieron a todas mis preguntas rápidamente.",
+    author: "Javier Pérez",
+    title: "Emprendedor",
+    avatar: "/../../../ds.png",
+    rating: 5,
+  },
+  {
+    id: "5",
+    text: "Un componente muy bien pensado y ejecutado. Se integra perfectamente en mi proyecto.",
+    author: "Laura Fernández",
+    title: "Desarrolladora Frontend",
+    avatar: "/../../../ds.png",
+    rating: 4,
+  },
+  {
+    id: "7",
+    text: "Me encanta la simplicidad y la eficacia. Justo lo que necesitaba para mi sitio web.",
+    author: "Pedro Martínez",
+    title: "Propietario de Negocio",
+    avatar: "../../../ds.png",
+    rating: 5,
+  },
+  {
+    id: "8",
+    text: "Me encanta la simplicidad y la eficacia. Justo lo que necesitaba para mi sitio web.",
+    author: "Pedro Martínez",
+    title: "Propietario de Negocio",
+    avatar: "../../../ds.png",
+    rating: 5,
+  },
+  {
+    id: "9",
+    text: "Me encanta la simplicidad y la eficacia. Justo lo que necesitaba para mi sitio web.",
+    author: "Pedro Martínez",
+    title: "Propietario de Negocio",
+    avatar: "../../../ds.png",
+    rating: 5,
+  },
+  {
+    id: "10",
+    text: "Me encanta la simplicidad y la eficacia. Justo lo que necesitaba para mi sitio web.",
+    author: "Pedro Martínez",
+    title: "Propietario de Negocio",
+    avatar: "../../../ds.png",
+    rating: 5,
+  },
+  {
+    id: "11",
+    text: "Me encanta la simplicidad y la eficacia. Justo lo que necesitaba para mi sitio web.",
+    author: "Pedro Martínez",
+    title: "Propietario de Negocio",
+    avatar: "../../../ds.png",
+    rating: 5,
+  },
+  {
+    id: "12",
+    text: "Me encanta la simplicidad y la eficacia. Justo lo que necesitaba para mi sitio web.",
+    author: "Pedro Martínez",
+    title: "Propietario de Negocio",
+    avatar: "../../../ds.png",
+    rating: 5,
+  },
+
+];
+---
+
+<section id="reseñas" class="animated-reviews-container" aria-label="Opiniones de clientes">
+  <div class="reviews-marquee" role="list">
+    {
+      [...reviews, ...reviews].map((review, index) => (
+        <div class="review-card" role="listitem">
+          <div class="review-card-header">
+            <div class="review-author-info">
+              <div class="review-avatar">
+                {review.avatar ? (
+                  <img src={review.avatar} alt={`Foto de ${review.author}, ${review.title}`} />
+                ) : (
+                  <span aria-label={`Avatar de ${review.author}`}>{review.author.charAt(0)}</span>
+                )}
+              </div>
+              <div>
+                <div class="review-author-name">{review.author}</div>
+                {review.title && <p class="review-author-title">{review.title}</p>}
+              </div>
+            </div>
+          </div>
+          <div class="review-card-content">
+            <p class="review-text">"{review.text}"</p>
+          </div>
+          {
+            review.rating && (
+              <div class="review-card-footer">
+                <div class="review-rating" aria-label={`Valoración: ${review.rating} de 5 estrellas`}>
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star
+                      size={16}
+                      color="#FFD700"
+                      fill={i < review.rating ? '#f1f1f1f1' : 'none'}
+                      stroke="#FFD700"
+                      class={`star-icon ${i < review.rating ? 'filled' : 'empty'}`}
+                    />
+                  ))}
+                </div>
+              </div>
+            )
+          }
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+    
+/* Contenedor principal de la página */
+
+
+.page-container {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* Título de la sección */
+.section-title {
+  font-size: 1.875rem; /* 3xl */
+  font-weight: 700; /* bold */
+  text-align: center;
+  margin-bottom: 2rem; /* mb-8 */
+  color: var(--color-foreground);
+}
+
+/* Contenedor de la animación de reseñas */
+.animated-reviews-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden; 
+    background-color: #f9f9f9;
+  padding-top: 3rem; /* py-12 */
+  padding-bottom: 3rem; /* py-12 */
+}
+
+/* Contenedor de las reseñas que se desplaza */
+.reviews-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.animated-reviews-container:hover .reviews-marquee {
+  animation-play-state: paused;
+}
+
+/* Animación de desplazamiento */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%); /* Desplaza la mitad del ancho total (un set de reseñas) */
+  }
+}
+
+/* Estilos de la tarjeta de reseña */
+.review-card {
+  width: 300px; /* w-[300px] */
+  flex-shrink: 0; /* flex-shrink-0 */
+  margin-left: 1rem; /* mx-4 */
+  margin-right: 1rem; /* mx-4 */
+  background-color: #ffffff;
+  color: var(--color-card-foreground);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-lg */
+  border-radius: var(--border-radius-lg); /* rounded-xl */
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.review-card-header {
+  padding: 1rem; /* p-4 */
+  border-bottom: 1px solid var(--color-border);
+}
+
+.review-author-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; /* gap-3 */
+}
+
+.review-avatar {
+  height: 40px; /* h-10 */
+  width: 40px; /* w-10 */
+  border-radius: 9999px; /* rounded-full */
+  overflow: hidden;
+  background-color: var(--color-muted-foreground); /* Para el fallback */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+}
+
+.review-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.review-author-name {
+  font-size: 1.125rem; /* lg */
+  font-weight: 600; /* semibold */
+}
+
+.review-author-title {
+  font-size: 0.875rem; /* sm */
+  color: var(--color-muted-foreground);
+}
+
+.review-card-content {
+  padding: 1rem; /* p-4 */
+  flex-grow: 1; /* Para que el contenido ocupe el espacio disponible */
+}
+
+.review-text {
+  font-size: 1rem; /* base */
+  line-height: 1.625; /* leading-relaxed */
+  font-style: italic;
+  color: #1a1a1a; /* Gris muy oscuro */
+}
+
+.review-card-footer {
+  padding: 1rem; /* p-4 */
+  border-top: 1px solid var(--color-border);
+}
+
+.review-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem; /* gap-1 */
+}
+
+.star-icon {
+  height: 16px; /* h-4 */
+  width: 16px; /* w-4 */
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.star-icon.filled {
+  fill: var(--color-yellow-400);
+  color: var(--color-yellow-400);
+}
+
+.star-icon.empty {
+  color: var(--color-muted-foreground);
+}
+
+</style>

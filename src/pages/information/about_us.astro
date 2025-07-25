@@ -1,0 +1,518 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import {
+  Rocket,
+  Sparkles,
+  Handshake,
+  TrendingUp,
+  Code,
+  LayoutGrid,
+  Workflow,
+  Lightbulb,
+  ShieldCheck,
+} from "@lucide/astro";
+import Review from "../../components/main/AnimatedReview.astro";
+---
+
+<!-- "Explora los valores y la misión que impulsan cada uno de nuestros pasos." -->
+<Layout
+  title="Sobre Nosotros"
+  headerTitle="Explora la misión y los valores que nos impulsan en cada paso."
+>
+  {/* Sección Nuestra Historia (existente, rediseñada) */}
+  <div class="container1">
+    <section class="section-block history-section">
+      <div class="container section-content h2Inicial">
+        <h2 class="mh1">Innovación con Raíces Asturianas</h2>
+        <div class="accent-divider"></div>
+        <p class="section-intro-text-1">
+          Nacimos en Asturias con una visión clara, ofrecer un desarrollo de
+          software que no solo cumpla expectativas, sino que las supere. Desde
+          nuestros inicios, nos ha impulsado la convicción de que la tecnología
+          bien aplicada es una herramienta poderosa para el crecimiento y la
+          transformación.
+        </p>
+      </div>
+
+      {/* Sección Qué Hacemos (existente) */}
+      <section class="section-block what-we-do-section">
+        <div class="container section-content">
+          <h2>Soluciones Digitales a Medida y Ecosistemas Conectados</h2>
+          <p class="section-intro-text">
+            En Orbatek, somos arquitectos de la innovación digital. Nuestra
+            especialidad es el desarrollo de software a medida, creando
+            soluciones únicas que se adaptan perfectamente a las necesidades y
+            objetivos específicos de cada cliente, sin importar su tamaño o
+            sector.
+          </p>
+          <div class="features-grid">
+            
+            <div class="feature-item">
+              <LayoutGrid class="feature-icon" />
+              <h3 class="tittle_solutions">Productos Digitales</h3>
+              <p>
+                Creamos productos digitales propios, diseñados para resolver
+                desafíos comunes del mercado, ofreciendo herramientas potentes y
+                listas para usar que optimizan procesos y abren nuevas
+                oportunidades.
+              </p>
+            </div>
+            <div class="feature-item">
+              <Workflow class="feature-icon" />
+              <h3 class="tittle_solutions">Ecosistema 360°</h3>
+              <p>
+                Desarrollamos soluciones que pueden integrarse entre sí,
+                formando un ecosistema digital inteligente y conectado. Esto
+                permite una experiencia unificada y sin fisuras, donde cada
+                pieza suma valor al conjunto.
+              </p>
+            </div>
+            <div class="feature-item">
+              <Code class="feature-icon" />
+              <h3 class="tittle_solutions">Software a Medida</h3>
+              <p>
+                Desde la concepción hasta la implementación, construimos
+                aplicaciones web, móviles y de escritorio desde cero,
+                garantizando funcionalidad, seguridad y una experiencia de
+                usuario excepcional.
+              </p>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+      {/* Sección Cómo Trabajamos (existente, rediseñada) */}
+      <section class="section-block how-we-work-section">
+        <div class="container section-content">
+          <h2>Un Enfoque Integral y Colaborativo</h2>
+          <p class="section-intro-text">
+            Nuestra metodología combina la rigurosidad técnica con una profunda
+            comprensión humana y estratégica. Creemos en un proceso ágil y
+            transparente que garantiza resultados óptimos y una colaboración
+            fluida con nuestros clientes.
+          </p>
+          <div class="methodology-steps-container">
+            <div class="methodology-step">
+              <span class="step-number">01</span>
+              <h3>Visión Estratégica</h3>
+              <p>
+                Analizamos a fondo tus objetivos de negocio para diseñar
+                soluciones que no solo funcionen, sino que impulsen tu
+                crecimiento.
+              </p>
+            </div>
+            <div class="methodology-step">
+              <span class="step-number">02</span>
+              <h3>Excelencia Técnica</h3>
+              <p>
+                Aplicamos las últimas tecnologías y mejores prácticas de
+                desarrollo para construir software robusto, escalable y seguro.
+              </p>
+            </div>
+            <div class="methodology-step">
+              <span class="step-number">03</span>
+              <h3>Enfoque Humano</h3>
+              <p>
+                Ponemos a las personas en el centro. Entendemos tus necesidades
+                y las de tus usuarios para crear experiencias intuitivas y
+                significativas.
+              </p>
+            </div>
+            <div class="methodology-step">
+              <span class="step-number">04</span>
+              <h3>Colaboración Constante</h3>
+              <p>
+                Te involucramos en cada etapa del proceso, asegurando que el
+                resultado final sea exactamente lo que esperas y más.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sección Nuestros Valores (existente) */}
+      <section class="section-block values-section">
+        <div class="container section-content">
+          <h2>Pilares de Nuestra Identidad</h2>
+          <p class="section-intro-text">
+            Estos valores no son un complemento, son el motor que nos impulsa a
+            innovar con intención, a conectar y comprender los problemas, a
+            mejorar constantemente y a construir tecnología que marque la
+            diferencia. Son nuestra guía en cada desafío, nuestro compromiso en
+            cada proyecto y la esencia de todo lo que hacemos.
+          </p>
+          <div class="values-grid">
+            <div class="value-item">
+              <Lightbulb class="value-icon" />
+              <h3 class="tittle_solutions">Innovación</h3>
+              <p>
+                Buscamos constantemente nuevas formas de mejorar, de crear y de
+                anticipar las necesidades del mañana.
+              </p>
+            </div>
+            <div class="value-item">
+              <Handshake class="value-icon" />
+              <h3 class="tittle_solutions">Cercanía</h3>
+              <p>
+                Establecemos relaciones sólidas y transparentes, escuchando
+                activamente y adaptándonos a cada cliente.
+              </p>
+            </div>
+            <div class="value-item">
+              <Rocket class="value-icon" />
+              <h3 class="tittle_solutions">Excelencia</h3>
+              <p>
+                Nos comprometemos con la calidad en cada detalle, entregando
+                soluciones fiables y de alto rendimiento.
+              </p>
+            </div>
+            <div class="value-item">
+              <ShieldCheck class="value-icon" />
+              <h3 class="tittle_solutions">Confianza</h3>
+              <p>
+                Construimos sobre la base de la honestidad y la integridad,
+                siendo un socio tecnológico en el que puedes confiar plenamente.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sección Llamada a la Acción (CTA) (existente) */}
+      <section class="cta-section">
+        <div class="container cta-content">
+          <h2>Conectemos</h2>
+          <p>
+            ¿Tienes un proyecto en mente o simplemente quieres saber más sobre
+            cómo podemos ayudarte a transformar tu visión digital en realidad?
+            Estamos aquí para escucharte.
+          </p>
+          <div class="cta-buttons">
+            <a href="/#contacto" class="cta-button"> Contacta con Nosotros </a>
+            <a href="/#servicios" class="cta-link">
+              Explora Nuestros Productos
+            </a>
+          </div>
+        </div>
+      </section>
+    </section>
+    <div class="revw">
+      <Review />
+    </div>
+    <style>
+      /* Contenedor principal */
+      .container1 {
+        max-width: 1720px;
+        margin: 0 auto;
+        color: #000;
+        font-family: "Inter", Arial, sans-serif;
+      }
+      
+      h3 {
+        color: #1870c9;
+      }
+
+      .h2Inicial {
+        max-width: 900px;
+        text-align: center;
+      }
+
+      .mh1{
+        padding-top: 2rem;
+      }
+
+      .section-block {
+        padding: 4rem 5rem 4rem 5rem;
+      }
+      .section-content {
+        margin: 0 auto;
+        padding: 0;
+      }
+      .section-block h2 {
+        font-size: 2.5rem;
+
+        margin-bottom: 1.2rem;
+        color: #111;
+      }
+      .section-intro-text {
+        margin: 0 auto 3rem auto;
+        line-height: 25px;
+        font-size: 1.15rem;
+        color: #666;
+ 
+      }
+
+      .section-intro-text-1 {
+        margin-bottom: 4rem;
+        
+        max-width: 100%;
+        line-height: 25px;
+        font-size: 1.15rem;
+        color: #666;
+      }
+      .features-grid,
+      .methodology-grid,
+      .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+      .feature-item,
+      .methodology-step,
+      .value-item {
+        background: #fff;
+        border-radius: 1.2rem;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
+        padding: 2rem 1.2rem;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition:
+          box-shadow 0.18s,
+          transform 0.18s;
+        border: none;
+        min-height: 120px;
+      }
+      .feature-icon,
+      .value-icon {
+        font-size: 2rem;
+        width: 50px;
+        height: 50px;
+        margin-bottom: 0.7rem;
+        margin-bottom: 20px;
+      }
+      .step-number {
+        display: block;
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: #49b6ff;
+        margin-bottom: 0.5rem;
+      }
+      .cta-section {
+        background: #3498db;
+        color: #fff;
+        padding: 5rem 5rem;
+        text-align: center;
+        border-radius: 1.2rem;
+        margin: 1rem auto 1rem auto;
+        max-width: 1200px;
+      }
+
+      @media (max-width: 1560px) {
+        .cta-section {
+          margin: 4rem 5rem 4rem 5rem;
+        }
+      }
+
+      .cta-content h2 {
+        color: #f8f8f8;
+        font-size: 3.5rem;
+
+        margin-bottom: 3rem;
+      }
+
+      .cta-content p {
+        max-width: 800px;
+        margin-left: auto; /* Centra horizontalmente */
+        margin-right: auto; /* Centra horizontalmente */
+        text-align: center; /* Centra el texto */
+      }
+      .cta-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 1.5rem;
+        flex-wrap: wrap;
+      }
+      .cta-button {
+        display: inline-block;
+        background-color: #f9f9f9;
+        color: #0092f3;
+        padding: 1rem 2.5rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1rem;
+        border: none;
+        transition:
+          background 0.18s,
+          color 0.18s,
+          transform 0.18s;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .cta-button:hover {
+        background-color: #e6f2fa;
+        color: #1870c9;
+        text-decoration: none;
+        transform: translateY(-3px);
+      }
+      .cta-link {
+        display: inline-block;
+        color: #fff;
+        background: transparent;
+        padding: 1rem 2.5rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1rem;
+        border: 2px solid #fff;
+        transition:
+          background 0.18s,
+          color 0.18s,
+          transform 0.18s;
+        text-decoration: none;
+      }
+      .cta-link:hover {
+        text-decoration: none;
+        transform: translateY(-3px);
+      }
+      @media (max-width: 900px) {
+        .section-block {
+          padding: 3rem 1rem;
+        }
+        .cta-section {
+          padding: 3rem 1rem;
+          margin: 3rem 1rem;
+        }
+      }
+      @media (max-width: 600px) {
+        .features-grid,
+        .methodology-grid,
+        .values-grid {
+          grid-template-columns: 1fr;
+        }
+        .cta-buttons {
+          flex-direction: column;
+          gap: 0.7rem;
+        }
+      }
+      .how-we-work-section .section-content {
+        margin: 0 auto;
+        position: relative;
+      }
+      .methodology-steps-container {
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+        margin-top: 3rem;
+        position: relative;
+      }
+      .methodology-steps-container::before {
+        content: "";
+        position: absolute;
+        left: -18px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background-color: #dbeafe;
+        z-index: 0;
+      }
+      .methodology-step {
+        /*max-width: 1200px;*/
+        align-items: flex-start;
+        background-color: #fff;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+        text-align: left;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+      .methodology-step:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.13);
+      }
+      .methodology-step::before {
+        content: "";
+        position: absolute;
+        left: -25px;
+        top: 2.5rem;
+        width: 0px;
+        height: 16px;
+        background-color: #49b6ff;
+        border-radius: 50%;
+        border: 3px solid #fff;
+        z-index: 2;
+        box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.13);
+      }
+      .step-number {
+        font-size: 4.5rem;
+        font-weight: 800;
+        color: #49b6ff;
+        margin-bottom: 1rem;
+        display: block;
+        line-height: 1;
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        opacity: 0.2;
+        z-index: 0;
+        transition:
+          color 0.3s,
+          opacity 0.3s;
+      }
+      .methodology-step:hover .step-number {
+        color: #007acc;
+        opacity: 0.4;
+      }
+      .methodology-step h3 {
+        text-align: left !important;
+        position: relative;
+        z-index: 1;
+        margin-top: 0;
+        margin-bottom: 0.8rem;
+        color: #1870c9;
+        font-size: 1.5rem;
+
+      }
+      .methodology-step p {
+        position: relative;
+        z-index: 1;
+        font-size: 1rem;
+        color: #666;
+      }
+      @media (max-width: 900px) {
+        .how-we-work-section .section-content {
+          padding-left: 0;
+          padding-right: 1rem;
+          max-width: 100%;
+        }
+        .methodology-steps-container::before {
+          left: 0;
+        }
+        .methodology-step::before {
+          left: -7px;
+        }
+      }
+      .revw {
+        padding: 1rem 0 4rem 0;
+      }
+
+      .tittle_solutions {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+      }
+      .values-grid p {
+        text-align: center;
+      }
+
+      .features-grid p {
+        text-align: center;
+      }
+
+      .accent-divider {
+        /*
+        width: 60px;
+        height: 3px;
+        background-color: #3d96d1;
+        margin: 20px auto;
+        */
+      }
+        
+    </style>
+  </div>
+</Layout>

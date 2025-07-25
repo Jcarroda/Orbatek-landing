@@ -1,22 +1,159 @@
+---
+import Header from "../components/Header/Header.astro";
+import Footer from "../components/Footer/Footer.astro";
+
+const { headerTitle } = Astro.props;
+const {
+  title,
+  description = "Somos una empresa de software especializada en el desarrollo de soluciones digitales a medida o atreves del catalogo de productos ya listo para hacerla la vida mas fácil.",
+  image = "/favicon.svg",
+  canonical = "",
+} = Astro.props;
+
+export interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  canonical?: string;
+  headerTitle?: string;
+}
+---
+
 <!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Orbatek" />
+    <meta
+      name="keywords"
+      content="desarrollo web, software, soluciones digitales, diseño web, SEO, Orbatek, WebSay, booking, Asturias, España"
+    />
+    <meta property="og:site_name" content="Orbatek" />
+    <meta property="og:url" content={canonical || "https://Orbatek.com/"} />
+    <meta name="twitter:site" content="@orbatek" />
+    <meta name="twitter:creator" content="@orbatek" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:locale" content="es_ES" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+  </head>
+  <body class="bg-gray-50 text-gray-900 min-h-screen">
+    <Header title={headerTitle} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+  </body>
 </html>
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+<style is:global>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@100..900&family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #f9f9f9;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6{
+    font-family: 'Georgia', serif !important;
+  }
+    
+  p, input, button, span{
+    font-family: 'Arial', sans-serif;
+  }
+
+  a {
+    font-family: 'Inter', Arial, sans-serif !important;
+  }
+
+  #header {
+    background-image: url("/f1.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  #header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 2;
+    border-bottom: #000000 2px solid;
+  }
+
+  #header > * {
+    position: relative;
+    z-index: 3;
+  }
+
+
+
+  .header_h2 {
+    font-weight: 200;
+    font-style: normal;
+    font-size: clamp(23px, 3vw, 52px);
+    color: rgba(255, 255, 255, 0.767);
+  }
+
+  .header_h3 {
+    font-weight: 200;
+    font-style: normal;
+    font-size: clamp(18px, 2vw, 50px);
+    color: white;
+  }
+
+  .header_p {
+    font-weight: 200;
+    font-style: normal;
+    font-size: clamp(11px, 1vw, 25px);
+    color: rgba(255, 255, 255, 0.767);
+  }
+
+  .separador {
+    margin-top: 5%;
+  }
+
+  .footer-gradient {
+    /* Aquí puedes agregar el gradiente del footer cuando lo necesites */
+  }
+
+  @media (min-width: 1900px) {
+    .main {
+      max-width: none;
+    }
+  }
+
+  @media (min-width: 2380px) {
+    .main {
+      max-width: 1900px;
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
 </style>

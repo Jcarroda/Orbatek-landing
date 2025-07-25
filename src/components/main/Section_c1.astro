@@ -1,0 +1,164 @@
+---
+// No imports needed for CSS when embedded
+---
+
+<section class="hero-section" id="medida">
+  <div class="hero-content">
+    <h2 class="hero-title">Soluciones a medida</h2>
+    <p class="hero-subtitle">
+      Orbatek es una empresa de desarrollo de software especializada en crear soluciones digitales a medida.
+      Diseñamos y construimos aplicaciones web, sistemas internos y herramientas personalizadas que se adaptan
+      100% a las necesidades de tu negocio.
+    </p>
+    <div class="white-box">
+      <span class="white-box-text">Hazlo cómodo y fácil</span>
+      <button id="btn-contacto-c1" class="white-box-button">Empieza ahora</button>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', function () {
+    const btnContactoC1 = document.getElementById('btn-contacto-c1');
+    btnContactoC1?.addEventListener('click', function (e) {
+      e.preventDefault();
+      const contactoSection = document.getElementById('contacto');
+      if (contactoSection) {
+        contactoSection.scrollIntoView({ behavior: 'smooth' });
+  
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+          const subjectSelect = contactForm.querySelector('select[name="subject"]');
+          if (subjectSelect) {
+            subjectSelect.value = 'custom-software'; // ← Este valor debe coincidir con el de la opción del select
+          }
+        }
+      }
+    });
+  });
+  </script>
+
+<style>
+  .hero-section {
+    border: 1px solid;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f8f8f8;
+    background-image: url(/globetake.png);
+    background-repeat: no-repeat;
+    background-position: 85%; /* derecha y centrado verticalmente */
+    background-size: contain; /* que cubra el espacio sin distorsión */
+    padding: 5rem 2rem;
+    box-sizing: border-box;
+  }
+
+  .hero-content {
+    max-width: 1400px;
+    width: 100%;
+    text-align: left;
+    padding: 20px;
+  }
+
+  .hero-title {
+    font-family: "Georgia", serif;
+    font-size: 3.5em;
+    font-weight: normal;
+    color: #000000;
+    margin-bottom: 15px;
+    line-height: 1.1;
+  }
+
+  .hero-subtitle {
+    font-family: "Arial", sans-serif;
+    font-size: 1.2em;
+    color: #666;
+    margin-bottom: 40px;
+    line-height: 1.5;
+    max-width: 600px;
+  }
+
+  .white-box {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    min-height: 70px;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .white-box-text {
+    font-family: "Arial", sans-serif;
+    font-size: 2.2em;
+    color: #555;
+    font-weight: bold;
+    flex-grow: 1;
+    text-align: left;
+  }
+
+  .white-box-button {
+    background-color: #000;
+    color: #fff;
+    font-family: "Arial", sans-serif;
+    font-size: 1em;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  .white-box-button:hover {
+    background-color: #222;
+  }
+
+  @media (max-width: 768px) {
+    .hero-title {
+      font-size: 2.5em;
+    }
+
+    .hero-subtitle {
+      font-size: 1em;
+    }
+
+    .white-box {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .white-box-text {
+      font-size: 1.8em;
+      margin-bottom: 10px;
+    }
+
+    .white-box-button {
+      align-self: flex-start;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero-title {
+      font-size: 2em;
+    }
+
+    .white-box-text {
+      font-size: 1.5em;
+    }
+
+    .white-box-button {
+      font-size: 0.95em;
+      padding: 10px 20px;
+    }
+  }
+
+  @media (max-width: 1044px) {
+    .hero-section {
+      background-image: none;
+    }
+  }
+</style>

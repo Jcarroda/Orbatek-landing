@@ -1,11 +1,69 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Layout from "../layouts/Layout.astro";
+import BrandsBanner from "../components/main/BrandsBanner.astro";
+import SectionConocenos from "../components/main/Section_Conocenos.astro";
+import Galery from "../components/main/Galery.astro";
+import Review from "../components/main/AnimatedReview.astro";
+import SectionC1 from "../components/main/Section_c1.astro";
+import Productos from "../components/main/Productos.astro";
+import ContactForm from "../components/main/Form.astro";
+import "../styles/global.css";
+const headerTitle = "dsd";
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Orbatek" headerTitle="Soluciones precisas para alcanzar resultados globales">
+	<!-- Video Background Container -->
+	<div class="relative">
+		<!-- Video de fondo -->
+
+		<!-- Overlay oscuro -->
+		<div
+			class="fixed top-0 left-0 w-full h-full bg-gradient-to-b from-black/30 to-black/20 -z-10"
+		>
+		</div>
+
+		
+	</div>
+
+	<main class="bg-transparent">
+		<BrandsBanner />
+
+		<SectionConocenos />
+		<Galery />
+		<Productos />
+		<SectionC1 />
+		<Review />
+		<ContactForm />
+	</main>
+
+	<div class="footer-gradient"></div>
 </Layout>
+
+<script is:inline>
+document.addEventListener("DOMContentLoaded", function () {
+  // Si la URL tiene hash #contacto y un parámetro email, rellena el campo y haz scroll
+  const hash = window.location.hash;
+  const params = new URLSearchParams(window.location.search);
+  const emailFromQuery = params.get("email");
+  if (hash === "#contacto" && emailFromQuery) {
+    const contactoSection = document.getElementById("contacto");
+    if (contactoSection) {
+      contactoSection.scrollIntoView({ behavior: "smooth" });
+    }
+    const contactForm = document.getElementById("contact-form");
+    if (contactForm) {
+      const contactEmail = contactForm.querySelector('input[name="email"]');
+      if (contactEmail) {
+        contactEmail.value = emailFromQuery;
+        contactEmail.focus();
+      }
+    }
+  }
+});
+</script>
+
+<style>
+    .bgff {
+        background-color: #f9f9f9;
+    }
+</style>

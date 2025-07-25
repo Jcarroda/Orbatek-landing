@@ -1,0 +1,148 @@
+---
+
+---
+<nav class="nav-menu" id="nav-menu">
+    <ul class="nav-links" id="nav-links">
+        <!-- Highlight animado -->
+        <div class="nav-highlight" id="nav-highlight"></div>
+        <li>
+            <a href="/#header" class="nav-link" data-text="Inicio" aria-label="Ir a la sección Inicio">
+                
+                Inicio
+            </a>
+        </li>
+
+        <li>
+            <a href="/#servicios" class="nav-link" data-text="Servicios" aria-label="Ir a la sección Servicios">
+                
+                Servicios
+            </a>
+        </li>
+        <li>
+            <a href="information/about_us" class="nav-link" data-text="Servicios" aria-label="Ir a la sección Servicios">
+                
+                Nosotros
+            </a>
+        </li>
+        <li>
+            <a href="/#contacto" class="nav-link" data-text="Contacto" aria-label="Ir a la sección Contacto">
+                
+                Contacto
+            </a>
+        </li>
+    </ul>
+</nav>
+
+<style>
+.nav-menu {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    position: relative;
+}
+
+.nav-links li {
+    margin: 0;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.nav-icon {
+    display: none;
+}
+
+.nav-text {
+    display: inline;
+}
+
+.nav-highlight {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@media (max-width: 640px) {
+    .nav-menu {
+        position: fixed;
+        top: -100%;
+        left: 0;
+        width: 100%;
+        height: 150px;
+        background: white;
+        backdrop-filter: blur(10px);
+        transition: top 0.3s ease;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        border-bottom-left-radius: 1rem;
+        border-bottom-right-radius: 1rem;
+        padding: 1rem;
+    }
+    .nav-menu.active {
+        top: 0;
+    }
+    .nav-links {
+        flex-direction: row;
+        gap: 1rem;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+        padding: 1rem;
+    }
+    .nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 80px;
+        height: 50px;
+        border-radius: 12px !important;
+        background: white;
+        border: 2px solid #e5e7eb;
+        transition: all 0.3s ease;
+        color: #374151;
+        text-decoration: none;
+        padding: 0;
+    }
+    .nav-icon {
+        display: block;
+    }
+    .nav-text {
+        display: none;
+    }
+    .nav-link:hover {
+        transform: translateY(-3px);
+        box-shadow:
+            0 10px 15px -3px rgba(0, 0, 0, 0.1),
+            0 4px 6px -2px rgba(0, 0, 0, 0.05),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        border-color: #d1d5db;
+        background: #f9fafb;
+    }
+}
+</style> 

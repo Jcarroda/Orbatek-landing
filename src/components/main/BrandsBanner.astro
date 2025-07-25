@@ -1,0 +1,153 @@
+---
+import { Rocket, PercentCircle, Globe, Lightbulb, BarChart2, Handshake, Flame } from "@lucide/astro";
+
+const messages = [
+  { icon: Rocket, text: "Lanza tu proyecto con nosotros" },
+  { icon: PercentCircle, text: "20% de descuento para nuevos usuarios" },
+  { icon: Globe, text: "Confían empresas globales" },
+  { icon: Lightbulb, text: "Innovación garantizada" },
+  { icon: BarChart2, text: "Resultados medibles desde el día uno" },
+  { icon: Handshake, text: "Más que un servicio, un aliado estratégico" },
+  { icon: Flame, text: "Haz crecer tu negocio hoy mismo" },
+];
+---
+
+<section aria-label="Marcas y mensajes destacados">
+  <div class="textBanner-container">
+    <div class="textBanner-content">
+      <div id="textBannerTrack" class="textBanner-track">
+        {
+          [...messages, ...messages, ...messages].map((msg, i) => (
+            <div class="textBanner-message">
+              <span class="icon"><msg.icon size={16} /></span>
+              <span>{msg.text}</span>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="textBanner-fadeLeft"></div>
+      <div class="textBanner-fadeRight"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .textBanner-container {
+    overflow: hidden;
+    padding: 1.5rem 0;
+    position: relative;
+    width: 100%;
+    background-color: #f9f9f9;
+  }
+
+  .textBanner-content {
+    margin: 0 auto;
+    position: relative;
+    padding: 0 1rem;
+    overflow: hidden;
+  }
+
+  .textBanner-track {
+    display: flex;
+    gap: 3rem;
+    will-change: transform;
+    transform: translateZ(0);
+  }
+
+  .textBanner-message {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    background-color: #fff;
+    padding: 0.5rem 1rem;
+    white-space: nowrap;
+    border: #000000 1px solid;
+    border-radius: 100px;
+    flex-shrink: 0;
+    user-select: none;
+  }
+
+  .textBanner-fadeLeft,
+  .textBanner-fadeRight {
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 5rem;
+    z-index: 10;
+  }
+
+  .textBanner-fadeLeft {
+    left: 0;
+    background: linear-gradient(to right, #f9f9f9 0%, transparent 100%);
+  }
+
+  .textBanner-fadeRight {
+    right: 0;
+    background: linear-gradient(to left, #f9f9f9 0%, transparent 100%);
+  }
+
+  .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const trackRef = document.getElementById('textBannerTrack');
+    if (!trackRef) return;
+
+    let animationId: number | undefined;
+    let startTime = Date.now();
+
+    const getSpeed = () => {
+      const width = window.innerWidth;
+      const baseSpeed = 0.04;
+      const maxSpeed = 0.1;
+      
+      if (width < 768) {
+        const factor = (768 - width) / 768;
+        return baseSpeed + (maxSpeed - baseSpeed) * factor;
+      }
+      
+      return baseSpeed;
+    };
+
+    let speed = getSpeed();
+
+    const animate = () => {
+      if (trackRef) {
+        const elapsed = Date.now() - startTime;
+        const translateX = -(elapsed * speed) % (trackRef.scrollWidth / 2);
+        trackRef.style.transform = `translateX(${translateX}px)`;
+      }
+      animationId = requestAnimationFrame(animate);
+    };
+
+    const handleResize = () => {
+      speed = getSpeed();
+    };
+
+    window.addEventListener('resize', handleResize);
+    animate();
+
+    // Cleanup function
+    const cleanup = () => {
+      if (animationId) {
+        cancelAnimationFrame(animationId);
+      }
+      window.removeEventListener('resize', handleResize);
+    };
+
+    // Ensure cleanup runs when the component is removed (e.g., on page navigation)
+    // This is a basic approach; for more robust lifecycle management in Astro,
+    // consider using a framework integration or a custom element.
+    window.addEventListener('beforeunload', cleanup);
+    // For SPA-like navigation, you might need a more specific event listener
+    // depending on your Astro setup (e.g., View Transitions API).
+  });
+</script>

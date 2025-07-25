@@ -1,0 +1,779 @@
+---
+import { Globe, CalendarRange} from "@lucide/astro";
+import NavBar from "../Nav/NavBar.astro";
+const { title } = Astro.props;
+---
+<header class="header" id="header">
+    <div class="header-container-video">
+        <div class="header-container">
+            <div class="logo-Nombre">
+                <h3 class="logo111 .header_h3">
+                    <img src="/Logo.png" class="logo1" alt="Logo" />
+                    <span class="logo-text">Orbatek</span>
+                </h3>
+            </div>
+
+            <button
+                class="hamburger-menu"
+                id="hamburger-menu"
+                aria-label="Toggle menu"
+                aria-expanded="false"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <NavBar />
+        </div>
+
+        <section class="section">
+            <div class="section-content">
+                <div class="section-text">
+                    <h1 class="h1Wrapper header_h1">
+                        {title}
+                    </h1>
+                    <h2 class="separador header_h2">Contacta con nosotros ya mismo</h2>
+                    <form class="email-form-section" id="email-form">
+                        <input
+                            type="email"
+                            id="correo"
+                            name="correo"
+                            placeholder="Tu correo electrónico"
+                            required
+                        />
+                        <button type="submit">Enviar</button>
+                    </form>
+                    <p class="advertenciaCorreo header_p">
+                        Al introducir tu correo electrónico, aceptas recibir
+                        correos <br class="saltoResponsive" />electrónicos de
+                        marketing de Orbatek.
+                    </p>
+
+                    <div class="iconos-animados">
+                        <div class="logo-slider">
+                            <div>
+                                <a
+                                    href="/#servicios"
+                                    aria-label="Ir a WebSay"
+                                    onclick="seleccionarProducto('websay')"
+                                >
+                                    <Globe color="#2563EB" size={30} />
+                                </a>
+                                <a
+                                    href="/#servicios"
+                                    aria-label="Ir a Booking"
+                                    onclick="seleccionarProducto('booking')"
+                                >
+                                    <CalendarRange color="#9333EA" size={30} />
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="logo-container">
+                    <div class="animated-logo-placeholder">
+                        <img
+                            src="/Logo.png"
+                            alt="Orbatek Logo"
+                            style="width: 100%; height: auto; opacity: 0.8;"
+                        />
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</header>
+
+<style>
+    /* Header Styles */
+    .header {
+        position: relative;
+        width: 100%;
+        background: transparent;
+        min-height: 70vh;
+        background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.2));
+    }
+
+    .header-container-video {
+        max-width: 1720px;
+        margin: 0 auto;
+    }
+
+    .header-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 2rem;
+
+        margin: 0 auto;
+        position: relative;
+        z-index: 10;
+    }
+
+    .logo-Nombre {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .logo111 {
+        display: flex;
+        align-items: center;
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: white;
+    }
+
+    .logo-text {
+        font-family: 'Inter', Arial, sans-serif;
+        margin: 0;
+        margin-left: 0.1rem;
+    }
+
+    .logo-tagline {
+        margin: 0;
+        font-size: 0.8rem;
+        color: white;
+        font-weight: normal;
+        margin-top: 10px;
+        margin-left: 0.1rem;
+    }
+
+    .logo1 {
+        width: 2.5rem;
+        height: auto;
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    /* Menú hamburguesa */
+    .hamburger-menu {
+        display: none;
+        flex-direction: column;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0.5rem;
+        z-index: 1001;
+    }
+
+    .hamburger-menu span {
+        width: 25px;
+        height: 3px;
+        background: white;
+        margin: 3px 0;
+        transition: 0.3s;
+        border-radius: 2px;
+    }
+
+    .hamburger-menu.active span {
+        background: black;
+    }
+
+    .hamburger-menu.active span:nth-child(1) {
+        transform: rotate(-45deg) translate(-5px, 6px);
+    }
+
+    .hamburger-menu.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger-menu.active span:nth-child(3) {
+        transform: rotate(45deg) translate(-5px, -6px);
+    }
+
+    /* Navegación */
+    .nav-menu {
+        display: flex;
+        align-items: center;
+    }
+
+    .nav-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+        position: relative;
+    }
+
+    .nav-links li {
+        margin: 0;
+    }
+
+    .nav-link {
+        text-decoration: none;
+        color: rgb(255, 255, 255);
+        font-weight: 500;
+        font-size: 1rem;
+        transition: color 0.3s ease;
+        padding: 0.5rem 1rem;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .nav-icon {
+        display: none;
+    }
+
+    .nav-text {
+        display: inline;
+    }
+
+    .nav-highlight {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 8px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    /* Section Inicio Styles */
+    .section {
+        margin-top: 2rem;
+        padding: 0rem 1rem;
+    }
+
+    .section-content {
+        justify-content: end;
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+    }
+
+    @media (min-height: 1000px) {
+        .header {
+            min-height: 750px;
+        }
+    }
+
+    .section-text {
+        width: 60%;
+    }
+
+    .logo-container {
+        width: 40%;
+        display: flex;
+        align-items: center;
+    }
+
+    .h1Wrapper {
+        font-size: 3.5;
+        font-weight: 200;
+        color: white;
+    }
+
+    .highlight {
+        background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .advertenciaCorreo {
+        margin-top: 1vh;
+        color: white;
+    }
+
+    .email-form-section {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+        border: 1px solid #ccc;
+        border-radius: 25px;
+        padding: 5px;
+        background-color: white;
+        width: 36vw;
+        min-width: 280px;
+        max-width: 680px;
+    }
+
+    .email-form-section input[type="email"] {
+        flex-grow: 1;
+        padding: 8px 15px;
+        border: none;
+        border-radius: 25px 0 0 25px;
+        font-size: 1em;
+        outline: none;
+        width: 70%;
+        max-width: 900px;
+    }
+
+    .email-form-section button[type="submit"] {
+        background-color: black;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        width: 30%;
+        min-width: 50px;
+        border-radius: 0 25px 25px 0;
+        cursor: pointer;
+        font-size: 1em;
+        font-weight: bold;
+        outline: none;
+    }
+
+    .email-form-section button[type="submit"]:hover {
+        opacity: 0.8;
+    }
+
+    .iconos-animados-placeholder,
+    .animated-logo-placeholder {
+        margin-top: 2rem;
+    }
+
+    /* Colores específicos para cada tecnología */
+    .logo-slide.html img {
+        filter: brightness(0) saturate(100%) invert(27%) sepia(51%)
+            saturate(2878%) hue-rotate(346deg) brightness(104%) contrast(97%);
+    }
+
+    .logo-slide.css img {
+        filter: brightness(0) saturate(100%) invert(27%) sepia(51%)
+            saturate(2878%) hue-rotate(200deg) brightness(104%) contrast(97%);
+    }
+
+    .logo-slide.js img {
+        filter: brightness(0) saturate(100%) invert(83%) sepia(31%)
+            saturate(638%) hue-rotate(360deg) brightness(103%) contrast(107%);
+    }
+
+    .logo-slide.react img {
+        filter: brightness(0) saturate(100%) invert(67%) sepia(22%)
+            saturate(749%) hue-rotate(157deg) brightness(101%) contrast(101%);
+    }
+
+    .logo-slide.tailwind img {
+        filter: brightness(0) saturate(100%) invert(67%) sepia(111%)
+            saturate(749%) hue-rotate(157deg) brightness(90%) contrast(120%);
+    }
+
+    /* Estilos para IconosAnimados */
+    .logo-slider img {
+        margin: 1rem;
+        width: 50px;
+        height: 50px;
+        p: 1rem;
+        object-fit: contain;
+    }
+
+    .logo-slide img {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+    }
+
+    .logo-slider {
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+
+    .logo-slider > div {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem; /* Espacio horizontal entre iconos */
+    }
+
+    .logo-slider svg {
+        transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+    }
+    .logo-slider svg:hover {
+        transform: scale(1.18);
+    }
+
+    /* Responsive Styles */
+
+    .h1Wrapper {
+        font-size: 3.5rem;
+    }
+
+    @media (min-width: 1024px) {
+        .section {
+            padding: 1rem 5rem;
+        }
+        .h1Wrapper {
+            font-size: 4rem;
+        }
+    }
+
+    @media (min-width: 824px) {
+        .section {
+            padding: 1rem 5rem;
+        }
+    }
+
+    @media (min-width: 1780px) {
+        .h1Wrapper {
+            font-size: 4rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .header-container {
+            padding: 1rem;
+        }
+
+        .logo111 {
+            font-size: 1.3rem;
+        }
+
+        .logo-tagline {
+            font-size: 0.7rem;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .header-container {
+            padding: 0.8rem 1rem;
+        }
+
+        .logo111 {
+            font-size: 1.2rem;
+        }
+
+        .logo1 {
+            width: 2rem;
+        }
+
+        /* Mostrar menú hamburguesa */
+        .hamburger-menu {
+            display: flex;
+        }
+
+        /* Ocultar navegación normal */
+        .nav-menu {
+            position: fixed;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: white;
+            backdrop-filter: blur(10px);
+            transition: top 0.3s ease;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            border-bottom-left-radius: 1rem;
+            border-bottom-right-radius: 1rem;
+            padding: 1rem;
+        }
+
+        .nav-menu.active {
+            top: 0;
+        }
+
+        .nav-links {
+            flex-direction: row;
+            gap: 1rem;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 12px !important;
+            background: white;
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s ease;
+            color: #374151;
+            text-decoration: none;
+            padding: 0;
+        }
+
+        .nav-icon {
+            display: block;
+        }
+
+        .nav-text {
+            display: none;
+        }
+
+        .nav-link:hover {
+            transform: translateY(-3px);
+            box-shadow:
+                0 10px 15px -3px rgba(0, 0, 0, 0.1),
+                0 4px 6px -2px rgba(0, 0, 0, 0.05),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            border-color: #d1d5db;
+            background: #f9fafb;
+        }
+
+        /* Section responsive */
+        .section-content {
+            flex-direction: column;
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .logo-container {
+            display: none;
+        }
+
+        .section-text {
+            width: 100%;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .h1Wrapper {
+            font-size: 3.5rem;
+            text-align: center;
+        }
+
+        .separador {
+            font-size: 2rem;
+            margin-top: 5vh;
+        }
+
+        .email-form-section {
+            width: 100%;
+            max-width: 400px;
+            margin: 1rem auto;
+            flex-direction: column;
+            border-radius: 15px;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .email-form-section input[type="email"] {
+            width: 100%;
+            border-radius: 0;
+            padding: 15px;
+            font-size: 1.2rem;
+        }
+
+        .email-form-section button[type="submit"] {
+            width: 100%;
+            border-radius: 0;
+            padding: 15px;
+            font-size: 1.2rem;
+        }
+
+        .advertenciaCorreo {
+            font-size: 1.2rem;
+            line-height: 1.4;
+        }
+
+        .saltoResponsive {
+            display: none;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .h1Wrapper {
+            margin-top: 40px;
+            font-size: 2.1rem;
+        }
+
+        .separador {
+            margin-top: 8vh;
+            font-size: 1.5rem;
+        }
+
+        .email-form-section input[type="email"] {
+            font-size: 1.1rem;
+        }
+
+        .email-form-section button[type="submit"] {
+            font-size: 1.1rem;
+        }
+
+        .advertenciaCorreo {
+            font-size: 0.8rem;
+        }
+    }
+
+    @media (max-width: 639px) {
+        .logo-slider > div {
+            justify-content: center;
+        }
+    }
+</style>
+<script is:inline>
+    document.addEventListener("DOMContentLoaded", function () {
+        const hamburgerMenu = document.getElementById("hamburger-menu");
+        const navMenu = document.getElementById("nav-menu");
+        const navLinks = document.querySelectorAll(".nav-link");
+        const navHighlight = document.getElementById("nav-highlight");
+        let isMenuOpen = false;
+        let isMobile = window.innerWidth <= 640;
+
+        function checkMobile() {
+            isMobile = window.innerWidth <= 640;
+        }
+        window.addEventListener("resize", checkMobile);
+
+        function toggleMenu() {
+            if (!hamburgerMenu || !navMenu) return;
+            isMenuOpen = !isMenuOpen;
+            hamburgerMenu.classList.toggle("active", isMenuOpen);
+            navMenu.classList.toggle("active", isMenuOpen);
+            hamburgerMenu.setAttribute(
+                "aria-expanded",
+                isMenuOpen ? "true" : "false",
+            );
+            document.body.style.overflow = isMenuOpen ? "hidden" : "unset";
+        }
+
+        if (hamburgerMenu) {
+            hamburgerMenu.addEventListener("click", toggleMenu);
+        }
+
+        document.addEventListener("mousedown", function (event) {
+            if (
+                isMenuOpen &&
+                navMenu &&
+                hamburgerMenu &&
+                !navMenu.contains(event.target) &&
+                !hamburgerMenu.contains(event.target)
+            ) {
+                toggleMenu();
+            }
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && isMenuOpen) {
+                toggleMenu();
+            }
+        });
+
+        navLinks.forEach((link) => {
+            link.addEventListener("click", () => {
+                if (isMenuOpen) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        navLinks.forEach((link) => {
+            link.addEventListener("mouseenter", function () {
+                if (!isMobile && navHighlight && link instanceof HTMLElement) {
+                    const rect = link.getBoundingClientRect();
+                    const parent = link.parentElement?.parentElement;
+                    if (!parent) return;
+                    const parentRect = parent.getBoundingClientRect();
+                    navHighlight.style.left =
+                        rect.left - parentRect.left + "px";
+                    navHighlight.style.top = rect.top - parentRect.top + "px";
+                    navHighlight.style.width = rect.width + "px";
+                    navHighlight.style.height = rect.height + "px";
+                    navHighlight.style.opacity = "1";
+                }
+            });
+        });
+
+        const navLinksContainer = document.getElementById("nav-links");
+        if (navLinksContainer && navHighlight) {
+            navLinksContainer.addEventListener("mouseleave", function () {
+                if (!isMobile) {
+                    navHighlight.style.opacity = "0";
+                }
+            });
+        }
+
+        const emailForm = document.getElementById("email-form");
+        const emailInput = document.getElementById("correo");
+
+        if (emailForm && emailInput) {
+            emailForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+                const email = emailInput.value.trim();
+                const isIndex = window.location.pathname === "/" || window.location.pathname === "/index" || window.location.pathname === "/index.html";
+                if (!isIndex) {
+                    window.location.href = `/#contacto${email ? '?email=' + encodeURIComponent(email) : ''}`;
+                    return;
+                }
+                const contactoSection = document.getElementById("contacto");
+                if (contactoSection) {
+                    contactoSection.scrollIntoView({ behavior: "smooth" });
+                }
+                if (email) {
+                    const contactForm = document.getElementById("contact-form");
+                    if (contactForm) {
+                        const contactEmail = contactForm.querySelector('input[name="email"]');
+                        if (contactEmail) {
+                            contactEmail.value = email;
+                        }
+                        const contactName = contactForm.querySelector('input[name="name"]');
+                        if (contactName) {
+                            contactName.focus();
+                        }
+                    }
+                    emailInput.value = "";
+                } else {
+                    alert("Por favor, introduce tu correo electrónico.");
+                }
+            });
+        }
+
+        function activateProductFromUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const producto = urlParams.get('producto');
+
+            // Eliminar la clase 'active-product' de todos los botones primero
+            document.querySelectorAll('[data-product-button]').forEach(button => {
+                button.classList.remove('active-product');
+            });
+
+            if (producto) {
+                let targetButton = null;
+                if (producto === "websay") {
+                    targetButton = document.getElementById("websay-button");
+                } else if (producto === "booking") {
+                    targetButton = document.getElementById("booking-button");
+                }
+
+                if (targetButton) {
+                    targetButton.click(); // Simular clic para activar la funcionalidad
+                    targetButton.classList.add('active-product'); // Añadir clase para resaltar visualmente
+                }
+
+                // Limpiar el parámetro de consulta después de procesar
+                const url = new URL(window.location.href);
+                url.searchParams.delete('producto');
+                window.history.replaceState({}, '', url.toString().replace(/\?$/, ''));
+            }
+        }
+
+        const hash = window.location.hash;
+        if (hash.includes("?")) {
+            const [_, queryString] = hash.split("?");
+            const params = new URLSearchParams(queryString);
+            const emailFromQuery = params.get("email");
+
+            if (emailFromQuery) {
+                const contactForm = document.getElementById("contact-form");
+                if (contactForm) {
+                    const contactEmail = contactForm.querySelector('input[name="email"]');
+                    if (contactEmail) {
+                        contactEmail.value = emailFromQuery;
+                        contactEmail.focus();
+                    }
+                }
+            }
+        }
+        activateProductFromUrl();
+    });
+
+    
+</script>

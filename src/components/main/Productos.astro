@@ -1,0 +1,1035 @@
+---
+import {
+  Globe,
+  Calendar,
+  Layout,
+  Users,
+  Bell,
+  BarChart3,
+  Palette,
+  Search,
+} from "@lucide/astro";
+---
+
+<section class="products-section" id="servicios">
+  <div class="container">
+    <div class="text-center mb-12">
+      <h2 class="heading-2">Elige tu solución ideal</h2>
+      <p class="paragraph-lg max-w-2xl mx-auto mb-8">
+        Selecciona el producto que mejor se adapte a las necesidades de tu
+        negocio
+      </p>
+      <!-- Product Selector (con JS mínimo para alternar) -->
+      <div class="product-selector-wrapper">
+        <div class="product-selector-buttons">
+          <button
+            id="websay-button"
+            class="product-selector-button product-selector-button--websay active"
+            type="button"
+          >
+            <Globe class="icon-inline" />
+            WebSay
+          </button>
+          <button
+            id="booking-button"
+            class="product-selector-button product-selector-button--booking"
+            type="button"
+          >
+            <Calendar class="icon-inline" />
+            Booking
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Product Content: WebSay -->
+    <div id="websay-content" class="product-content-wrapper">
+      <div class="card">
+        <div class="card-grid">
+          <!-- Left Side - Content -->
+          <div class="card-content-left">
+            <div class="mb-6">
+              <span class="badge badge--blue"
+                >Plataforma completa para sitios web</span
+              >
+              <h3 class="heading-3">WebSay</h3>
+              <p class="paragraph-lg-relaxed">
+                Crea sitios web profesionales con landing pages optimizadas y
+                páginas múltiples que convierten visitantes en clientes
+              </p>
+            </div>
+            <!-- Features Grid -->
+            <div class="features-grid">
+              <div class="feature-item">
+                <div class="feature-icon-wrapper feature-icon-wrapper--blue">
+                  <Layout class="feature-icon feature-icon--blue" />
+                </div>
+                <div>
+                  <h4 class="feature-title">Landing Pages</h4>
+                  <p class="feature-description">
+                    Páginas de aterrizaje optimizadas para máxima conversión con
+                    diseños probados
+                  </p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon-wrapper feature-icon-wrapper--blue">
+                  <Globe class="feature-icon feature-icon--blue" />
+                </div>
+                <div>
+                  <h4 class="feature-title">Sitios Multipágina</h4>
+                  <p class="feature-description">
+                    Sitios web completos con navegación intuitiva y estructura
+                    profesional
+                  </p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon-wrapper feature-icon-wrapper--blue">
+                  <Search class="feature-icon feature-icon--blue" />
+                </div>
+                <div>
+                  <h4 class="feature-title">SEO Optimizado</h4>
+                  <p class="feature-description">
+                    Optimización automática para motores de búsqueda y mejor
+                    posicionamiento
+                  </p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon-wrapper feature-icon-wrapper--blue">
+                  <Palette class="feature-icon feature-icon--blue" />
+                </div>
+                <div>
+                  <h4 class="feature-title">Diseño Personalizable</h4>
+                  <p class="feature-description">
+                    Temas y plantillas completamente personalizables para tu
+                    marca
+                  </p>
+                </div>
+              </div>
+            </div>
+            <!-- Benefits List -->
+            <div class="benefits-section">
+              <h4 class="benefits-heading">Beneficios incluidos:</h4>
+              <div class="benefits-list">
+                <div class="benefit-item">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="benefit-icon"
+                    ><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path
+                      d="M22 4L12 14.01l-3-3"></path></svg
+                  >
+                  <span class="benefit-text">Diseño responsive automático</span>
+                </div>
+                <div class="benefit-item">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="benefit-icon"
+                    ><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path
+                      d="M22 4L12 14.01l-3-3"></path></svg
+                  >
+                  <span class="benefit-text"
+                    >Integración con Google Analytics</span
+                  >
+                </div>
+                <div class="benefit-item">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="benefit-icon"
+                    ><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path
+                      d="M22 4L12 14.01l-3-3"></path></svg
+                  >
+                  <span class="benefit-text"
+                    >Formularios de contacto avanzados</span
+                  >
+                </div>
+                <div class="benefit-item">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="benefit-icon"
+                    ><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path
+                      d="M22 4L12 14.01l-3-3"></path></svg
+                  >
+                  <span class="benefit-text">Optimización de velocidad</span>
+                </div>
+                <div class="benefit-item">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="benefit-icon"
+                    ><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path
+                      d="M22 4L12 14.01l-3-3"></path></svg
+                  >
+                  <span class="benefit-text">Soporte técnico 24/7</span>
+                </div>
+              </div>
+            </div>
+            <!-- Pricing and CTA -->
+            <div class="pricing-section">
+              <div class="pricing-header">
+                <div>
+                  <span class="price-display">$299</span>
+                  <span class="price-unit">/mes</span>
+                </div>
+                <span class="badge badge--outline">Desde</span>
+              </div>
+              <button id="btn-contacto" class="button button--blue">
+                Comenzar con WebSay
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="icon-inline"
+                >
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5l7 7-7 7"></path>
+                </svg>
+              </button>
+              <p class="cta-text">
+                Prueba gratuita de 14 días • Sin compromiso • Cancela cuando
+                quieras
+              </p>
+            </div>
+          </div>
+          <!-- Right Side - Image -->
+          <div class="card-content-right">
+            <div class="image-wrapper">
+              <img
+                src="/ds.png"
+                alt="WebSay Preview"
+                width="500"
+                height="300"
+                class="product-image"
+              />
+              <div class="floating-icon-wrapper floating-icon-wrapper--blue">
+                <Globe class="floating-icon" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Product Content: Booking -->
+    <div
+      id="booking-content"
+      class="product-content-wrapper"
+      style="display:none"
+    >
+      <div class="card">
+        <div class="card-grid">
+          <div class="card-content-left">
+            <div class="mb-6">
+              <span class="badge badge--purple"
+                >Sistema completo de gestión</span
+              >
+              <h3 class="heading-3">Booking</h3>
+              <p class="paragraph-lg-relaxed">
+                Administra citas, reservas y clientes de manera eficiente con
+                herramientas automatizadas que ahorran tiempo
+              </p>
+            </div>
+            <div class="features-grid">
+              <div class="feature-item">
+                <div class="feature-icon-wrapper feature-icon-wrapper--purple">
+                  <Calendar class="feature-icon feature-icon--purple" />
+                </div>
+                <div>
+                  <h4 class="feature-title">Calendario Inteligente</h4>
+                  <p class="feature-description">
+                    Gestión visual de citas con disponibilidad en tiempo real y
+                    sincronización
+                  </p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon-wrapper feature-icon-wrapper--purple">
+                  <Users class="feature-icon feature-icon--purple" />
+                </div>
+                <div>
+                  <h4 class="feature-title">Gestión de Clientes</h4>
+                  <p class="feature-description">
+                    Base de datos completa con historial de citas y preferencias
+                    de clientes
+                  </p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon-wrapper feature-icon-wrapper--purple">
+                  <Bell class="feature-icon feature-icon--purple" />
+                </div>
+                <div>
+                  <h4 class="feature-title">Notificaciones Automáticas</h4>
+                  <p class="feature-description">
+                    Recordatorios por email y SMS para reducir ausencias y
+                    mejorar servicio
+                  </p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon-wrapper feature-icon-wrapper--purple">
+                  <BarChart3 class="feature-icon feature-icon--purple" />
+                </div>
+                <div>
+                  <h4 class="feature-title">Reportes y Análisis</h4>
+                  <p class="feature-description">
+                    Estadísticas detalladas de ocupación, ingresos y rendimiento
+                    del negocio
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="benefits-section">
+              <h4 class="benefits-heading">Beneficios incluidos:</h4>
+              <div class="benefits-list">
+                <div class="benefit-item">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="benefit-icon"
+                    ><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path
+                      d="M22 4L12 14.01l-3-3"></path></svg
+                  >
+                  <span class="benefit-text">Reservas online 24/7</span>
+                </div>
+                <div class="benefit-item">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="benefit-icon"
+                    ><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path
+                      d="M22 4L12 14.01l-3-3"></path></svg
+                  >
+                  <span class="benefit-text"
+                    >Integración con calendarios externos</span
+                  >
+                </div>
+                <div class="benefit-item">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="benefit-icon"
+                    ><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path
+                      d="M22 4L12 14.01l-3-3"></path></svg
+                  >
+                  <span class="benefit-text">Gestión de pagos y depósitos</span>
+                </div>
+                <div class="benefit-item">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="benefit-icon"
+                    ><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path
+                      d="M22 4L12 14.01l-3-3"></path></svg
+                  >
+                  <span class="benefit-text">Lista de espera automática</span>
+                </div>
+                <div class="benefit-item">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="benefit-icon"
+                    ><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path
+                      d="M22 4L12 14.01l-3-3"></path></svg
+                  >
+                  <span class="benefit-text">App móvil incluida</span>
+                </div>
+              </div>
+            </div>
+            <div class="pricing-section">
+              <div class="pricing-header">
+                <div>
+                  <span class="price-display">$199</span>
+                  <span class="price-unit">/mes</span>
+                </div>
+                <span class="badge badge--outline">Desde</span>
+              </div>
+              <button id="btn-contacto-booking" class="button button--purple">
+                Comenzar con Booking
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="icon-inline"
+                >
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5l7 7-7 7"></path>
+                </svg>
+              </button>
+              <p class="cta-text">
+                Prueba gratuita de 14 días • Sin compromiso • Cancela cuando
+                quieras
+              </p>
+            </div>
+          </div>
+          <div class="card-content-right">
+            <div class="image-wrapper">
+              <img
+                src="/ds.png"
+                alt="Booking Preview"
+                width="500"
+                height="300"
+                class="product-image"
+              />
+              <div class="floating-icon-wrapper floating-icon-wrapper--purple">
+                <Calendar class="floating-icon" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  :root {
+    --color-gray-50: #f9fafb;
+    --color-gray-100: #f3f4f6;
+    --color-gray-200: #e5e7eb;
+    --color-gray-500: #6b7280;
+    --color-gray-600: #4b5563;
+    --color-gray-700: #374151;
+    --color-gray-900: #111827;
+    --color-blue-100: #dbeafe;
+    --color-blue-600: #2563eb;
+    --color-blue-700: #1d4ed8;
+    --color-blue-800: #1e40af;
+    --color-purple-100: #ede9fe;
+    --color-purple-600: #9333ea;
+    --color-purple-700: #7c3aed;
+    --color-purple-800: #6b21a8;
+    --color-green-500: #22c55e;
+    --color-white: #ffffff;
+  }
+
+  .products-section {
+    width: 100%;
+    padding-top: 2rem; /* py-16 */
+    padding-bottom: 2rem; /* py-16 */
+    background: linear-gradient(
+    to bottom,
+    #49b6ff 0px,
+    #49b6ff 400px,
+    #f9f9f9 100px,
+    #f9f9f9 100vh
+  );
+    border-top: 2px solid;
+
+  }
+
+  .container {
+    padding-left: 1rem; /* px-4 */
+    padding-right: 1rem; /* px-4 */
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 92rem; /* max-w-6xl */
+  }
+
+  @media (min-width: 768px) {
+    .container {
+      padding-left: 1.5rem; /* md:px-6 */
+      padding-right: 1.5rem; /* md:px-6 */
+    }
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  .mb-12 {
+    margin-bottom: 3rem; /* mb-12 */
+  }
+
+  .heading-2 {
+    font-size: 2.4rem;
+    color: var(--color-gray-900);
+    margin-bottom: 1.25rem; /* antes 1rem */
+  }
+  @media (min-width: 768px) {
+    .heading-2 {
+      font-size: 2.75rem; /* antes 2.25rem */
+
+    }
+  }
+
+  .paragraph-lg {
+    font-size: 1.25rem; /* antes 1.125rem */
+    line-height: 2rem; /* antes 1.75rem */
+    color: var(--color-gray-700);
+  }
+
+  .mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .mb-8 {
+    margin-bottom: 2rem; /* mb-8 */
+  }
+
+  .product-selector-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem; /* mb-8 */
+  }
+
+  .product-selector-buttons {
+    background-color: var(--color-white);
+    padding: 0.25rem; /* p-1 */
+    border-radius: 0.5rem; /* rounded-lg */
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* shadow-sm */
+    border: 1px solid var(--color-gray-200); /* border */
+    display: flex;
+  }
+
+  .product-selector-button {
+    padding: 0.75rem 1.5rem; /* px-6 py-3 */
+    border-radius: 0.375rem; /* rounded-md */
+    font-weight: 500; /* font-medium */
+    transition-property: all;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(
+      0.4,
+      0,
+      0.2,
+      1
+    ); /* transition-all duration-200 */
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .product-selector-button .icon-inline {
+    width: 1rem; /* w-4 */
+    height: 1rem; /* h-4 */
+    display: inline;
+    margin-right: 0.5rem; /* mr-2 */
+  }
+
+  .product-selector-button--websay {
+    color: var(--color-gray-600);
+    background-color: transparent;
+  }
+
+  .product-selector-button--websay:hover {
+    color: var(--color-gray-900);
+  }
+
+  .product-selector-button--websay.active {
+    background-color: var(--color-blue-600);
+    color: var(--color-white);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* shadow-sm */
+  }
+
+  .product-selector-button--booking {
+    color: var(--color-gray-600);
+    background-color: transparent;
+  }
+
+  .product-selector-button--booking:hover {
+    color: var(--color-gray-900);
+  }
+
+  .product-selector-button--booking.active {
+    background-color: var(--color-purple-600);
+    color: var(--color-white);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* shadow-sm */
+  }
+
+  .product-content-wrapper {
+    transition-property: all;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(
+      0.4,
+      0,
+      0.2,
+      1
+    ); /* transition-all duration-300 ease-in-out */
+  }
+
+  .card {
+    border: 0; /* border-0 */
+    box-shadow:
+      0 20px 25px -5px rgba(0, 0, 0, 0.1),
+      0 10px 10px -5px rgba(0, 0, 0, 0.04); /* shadow-xl */
+    overflow: hidden;
+    border-radius: 0.5rem; /* rounded-lg */
+    background-color: var(--color-white);
+  }
+
+  .card-grid {
+    display: grid;
+    gap: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .card-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)); /* lg:grid-cols-2 */
+    }
+  }
+
+  .card-content-left {
+    padding: 2rem; /* p-8 */
+  }
+
+  @media (min-width: 1024px) {
+    .card-content-left {
+      padding: 3rem; /* lg:p-12 */
+    }
+  }
+
+  .mb-6 {
+    margin-bottom: 1.5rem; /* mb-6 */
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 0.375rem; /* rounded-md */
+    border: 1px solid transparent;
+    padding-left: 0.75rem; /* px-2.5 */
+    padding-right: 0.75rem; /* px-2.5 */
+    padding-top: 0.25rem; /* py-0.5 */
+    padding-bottom: 0.25rem; /* py-0.5 */
+    font-size: 0.85rem; /* antes 0.75rem */
+    font-weight: 600; /* font-semibold */
+    transition-property: color, background-color, border-color,
+      text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+    margin-bottom: 1.1rem; /* antes 1rem */
+  }
+
+  .badge--blue {
+    background-color: var(--color-blue-100);
+    color: var(--color-blue-800);
+  }
+
+  .badge--purple {
+    background-color: var(--color-purple-100);
+    color: var(--color-purple-800);
+  }
+
+  .heading-3 {
+    font-size: 2rem; /* antes 1.875rem */
+    line-height: 2.5rem; /* antes 2.25rem */
+    font-weight: 700;
+    color: var(--color-gray-900);
+    margin-bottom: 1.25rem; /* antes 1rem */
+  }
+
+  .paragraph-lg-relaxed {
+    font-size: 1.25rem; /* antes 1.125rem */
+    line-height: 1.8; /* antes 1.625 */
+    color: var(--color-gray-600);
+  }
+
+  .features-grid {
+    display: grid;
+    gap: 1rem; /* gap-4 */
+    margin-bottom: 2rem; /* mb-8 */
+  }
+
+  @media (min-width: 640px) {
+    .features-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)); /* sm:grid-cols-2 */
+    }
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem; /* gap-3 */
+  }
+
+  .feature-icon-wrapper {
+    padding: 0.5rem; /* p-2 */
+    border-radius: 0.5rem; /* rounded-lg */
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .feature-icon-wrapper--blue {
+    background-color: var(--color-blue-100);
+  }
+
+  .feature-icon-wrapper--purple {
+    background-color: var(--color-purple-100);
+  }
+
+  .feature-icon {
+    width: 1rem; /* w-4 */
+    height: 1rem; /* h-4 */
+  }
+
+  .feature-icon--blue {
+    color: var(--color-blue-600);
+  }
+
+  .feature-icon--purple {
+    color: var(--color-purple-600);
+  }
+
+  .feature-title {
+    font-size: 1rem; /* antes 0.875rem */
+    line-height: 1.5rem; /* antes 1.25rem */
+    font-weight: 600;
+    color: var(--color-gray-900);
+    margin-bottom: 0.35rem; /* antes 0.25rem */
+  }
+
+  .feature-description {
+    font-size: 0.85rem; /* antes 0.75rem */
+    line-height: 1.7; /* antes 1.625 */
+    color: var(--color-gray-600);
+  }
+
+  .benefits-section {
+    margin-bottom: 2rem; /* mb-8 */
+  }
+
+  .benefits-heading {
+    font-weight: 600; /* font-semibold */
+    color: var(--color-gray-900);
+    margin-bottom: 1rem; /* mb-4 */
+  }
+
+  .benefits-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem; /* space-y-2 */
+  }
+
+  .benefit-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem; /* gap-2 */
+  }
+
+  .benefit-icon {
+    height: 1rem; /* h-4 */
+    width: 1rem; /* w-4 */
+    color: var(--color-green-500);
+    flex-shrink: 0;
+  }
+
+  .benefit-text {
+    font-size: 1rem; /* antes 0.875rem */
+    line-height: 1.5rem; /* antes 1.25rem */
+    color: var(--color-gray-700);
+  }
+
+  .pricing-section {
+    border-top: 1px solid var(--color-gray-200); /* border-t */
+    padding-top: 1.5rem; /* pt-6 */
+  }
+
+  .pricing-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem; /* mb-6 */
+  }
+
+  .price-display {
+    font-size: 2.25rem; /* antes 1.875rem */
+    line-height: 2.75rem; /* antes 2.25rem */
+    font-weight: 700;
+    color: var(--color-gray-900);
+  }
+
+  .price-unit {
+    font-size: 1.1rem; /* antes 1rem (aprox) */
+    color: var(--color-gray-600);
+    margin-left: 0.35rem; /* antes 0.25rem */
+  }
+
+  .badge--outline {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 0.375rem; /* rounded-md */
+    border: 1px solid var(--color-gray-200); /* border */
+    background-color: var(--color-white);
+    padding-left: 0.75rem; /* px-2.5 */
+    padding-right: 0.75rem; /* px-2.5 */
+    padding-top: 0.25rem; /* py-0.5 */
+    padding-bottom: 0.25rem; /* py-0.5 */
+    font-size: 0.85rem; /* antes 0.75rem */
+    font-weight: 600; /* font-semibold */
+    color: var(--color-gray-900);
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.375rem; /* rounded-md */
+    font-weight: 500; /* font-medium */
+    transition-property: color, background-color, border-color,
+      text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+    height: 2.8rem; /* antes 2.5rem */
+    padding-left: 1.2rem; /* antes 1rem */
+    padding-right: 1.2rem; /* antes 1rem */
+    font-size: 1.1rem; /* antes 0.875rem */
+    line-height: 1.5rem; /* antes 1.25rem */
+    width: 100%; /* w-full */
+    color: var(--color-white);
+    border: none;
+    cursor: pointer;
+  }
+
+  .button--blue {
+    background-color: var(--color-blue-600);
+  }
+
+  .button--blue:hover {
+    background-color: var(--color-blue-700);
+  }
+
+  .button--purple {
+    background-color: var(--color-purple-600);
+  }
+
+  .button--purple:hover {
+    background-color: var(--color-purple-700);
+  }
+
+  .button .icon-inline {
+    margin-left: 0.5rem; /* ml-2 */
+    height: 1rem; /* h-4 */
+    width: 1rem; /* w-4 */
+  }
+
+  .cta-text {
+    text-align: center;
+    font-size: 1.1rem; /* antes 0.875rem */
+    line-height: 1.5rem; /* antes 1.25rem */
+    color: var(--color-gray-500);
+    margin-top: 1.1rem; /* antes 1rem */
+  }
+
+  .card-content-right {
+    position: relative;
+    background: linear-gradient(
+      to bottom right,
+      var(--color-gray-100),
+      var(--color-gray-200)
+    ); /* bg-gradient-to-br from-gray-100 to-gray-200 */
+    padding: 2rem; /* p-8 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .image-wrapper {
+    position: relative;
+  }
+
+  .product-image {
+    border-radius: 0.5rem; /* rounded-lg */
+    box-shadow:
+      0 10px 15px -3px rgba(0, 0, 0, 0.1),
+      0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-lg */
+    border: 1px solid var(--color-gray-200); /* border */
+    max-width: 100%; /* Ensure image scales down */
+    height: auto; /* Maintain aspect ratio */
+  }
+
+  .floating-icon-wrapper {
+    position: absolute;
+    top: -1rem; /* -top-4 */
+    right: -1rem; /* -right-4 */
+    padding: 0.75rem; /* p-3 */
+    border-radius: 9999px; /* rounded-full */
+    box-shadow:
+      0 10px 15px -3px rgba(0, 0, 0, 0.1),
+      0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-lg */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .floating-icon-wrapper--blue {
+    background-color: var(--color-blue-600);
+  }
+
+  .floating-icon-wrapper--purple {
+    background-color: var(--color-purple-600);
+  }
+
+  .floating-icon {
+    width: 1.5rem; /* w-6 */
+    height: 1.5rem; /* h-6 */
+    color: var(--color-white);
+  }
+
+  .paragraph-base {
+    color: var(--color-gray-600);
+  }
+
+  .button--ghost {
+    background-color: transparent;
+    border: none;
+    color: var(--color-gray-700);
+    padding: 0.7rem 1.2rem; /* antes 0.5rem 1rem */
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.15s ease-in-out;
+  }
+
+  .button--ghost:hover {
+    color: var(--color-gray-900);
+  }
+</style>
+
+<script is:inline>
+  // Alterna la visibilidad de los productos y el estado de los botones
+  document.addEventListener("DOMContentLoaded", () => {
+    const websayBtn = document.getElementById("websay-button");
+    const bookingBtn = document.getElementById("booking-button");
+    const websayContent = document.getElementById("websay-content");
+    const bookingContent = document.getElementById("booking-content");
+
+    websayBtn.addEventListener("click", () => {
+      websayBtn.classList.add("active");
+      bookingBtn.classList.remove("active");
+      websayContent.style.display = "";
+      bookingContent.style.display = "none";
+    });
+    bookingBtn.addEventListener("click", () => {
+      bookingBtn.classList.add("active");
+      websayBtn.classList.remove("active");
+      bookingContent.style.display = "";
+      websayContent.style.display = "none";
+    });
+  });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const btnContacto = document.getElementById('btn-contacto');
+    btnContacto?.addEventListener('click', function () {
+      const contactoSection = document.getElementById('contacto');
+      if (contactoSection) {
+        contactoSection.scrollIntoView({ behavior: 'smooth' });
+        // Selecciona el asunto correspondiente
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+          const subjectSelect = contactForm.querySelector('select[name="subject"]');
+          if (subjectSelect) {
+            subjectSelect.value = 'web-design';
+          }
+        }
+      }
+    });
+  });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const btnContactoBooking = document.getElementById('btn-contacto-booking');
+    btnContactoBooking?.addEventListener('click', function (e) {
+      e.preventDefault();
+      const contactoSection = document.getElementById('contacto');
+      if (contactoSection) {
+        contactoSection.scrollIntoView({ behavior: 'smooth' });
+        // Selecciona el asunto correspondiente
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+          const subjectSelect = contactForm.querySelector('select[name="subject"]');
+          if (subjectSelect) {
+            subjectSelect.value = 'web-development';
+          }
+        }
+      }
+    });
+  });
+</script>
